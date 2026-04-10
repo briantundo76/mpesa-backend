@@ -71,8 +71,8 @@ app.post("/stkpush", async (req, res) => {
     ("0" + date.getMinutes()).slice(-2) +
     ("0" + date.getSeconds()).slice(-2);
 
-    const SHORTCODE = "174379";
-    const PASSKEY = "bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919";
+    const PASSKEY = process.env.PASSKEY;
+    const SHORTCODE = process.env.BUSINESS_SHORTCODE;
 
     const password = Buffer.from(
       SHORTCODE + PASSKEY + timestamp
